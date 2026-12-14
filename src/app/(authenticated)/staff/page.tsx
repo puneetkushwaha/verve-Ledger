@@ -253,7 +253,7 @@ export default function StaffPage() {
                 <input 
                   required
                   type="email"
-                  placeholder="name@matrix.core" 
+                  placeholder="name@vervenovatech.com" 
                   className="premium-input w-full pl-16"
                   value={newStaff.email}
                   onChange={(e) => setNewStaff({...newStaff, email: e.target.value})}

@@ -150,7 +150,7 @@ export default function SignupPage() {
                   <Input 
                     required
                     type="email"
-                    placeholder="arch@enterprise.com" 
+                    placeholder="name@vervenovatech.com" 
                     className="h-14 pl-12 bg-white/5 border-white/10 rounded-2xl text-white placeholder:text-slate-700 focus:border-[#00CF64]/50"
                     value={formData.email}
                     onChange={(e) => setFormData({...formData, email: e.target.value})}

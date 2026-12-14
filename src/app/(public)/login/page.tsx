@@ -117,7 +117,7 @@ export default function LoginPage() {
                   <Input 
                     required
                     type="email"
-                    placeholder="architect@node.com" 
+                    placeholder="name@vervenovatech.com" 
                     className="h-14 pl-12 bg-white/5 border-white/10 rounded-2xl text-white placeholder:text-slate-700 focus:border-[#00CF64]/50"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}

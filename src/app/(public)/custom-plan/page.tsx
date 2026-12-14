@@ -184,7 +184,7 @@ export default function CustomPlanPage() {
                     onChange={(e) =>
                       setFormData({ ...formData, email: e.target.value })
                     }
-                    placeholder="founder@vervenovatech.com"
+                    placeholder="name@vervenovatech.com"
                     className="h-14 bg-white/5 border-white/10 rounded-2xl text-white placeholder:text-slate-600 focus:border-[#00CF64]/50"
                   />
                 </div>
