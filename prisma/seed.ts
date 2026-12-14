@@ -7,7 +7,7 @@ async function main() {
 
   console.log("Seeding MongoDB database...");
 
-  const adminEmail = process.env.ADMIN_EMAIL || "admin@vibetech.com";
+  const adminEmail = process.env.ADMIN_EMAIL || "founder@vervenovatech.com";
   const adminPassword = process.env.ADMIN_PASSWORD || "admin123";
   const hashedPassword = await bcrypt.hash(adminPassword, 10);
 
@@ -18,7 +18,7 @@ async function main() {
     create: {
       name: "Verve Ledger Premium",
       email: adminEmail,
-      address: "Hazratganj, Lucknow",
+      address: "Noida, Uttar Pradesh, India",
       phone: "+91 98765 43210",
       gstin: "09AAACH7409R1ZZ",
       settings: {
