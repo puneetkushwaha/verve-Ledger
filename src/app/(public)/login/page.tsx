@@ -33,8 +33,21 @@ export default function LoginPage() {
       } else {
         toast.success("Login successful!");
         const params = new URLSearchParams(window.location.search);
-        const callbackUrl = params.get("callbackUrl") || "/dashboard";
-        window.location.href = callbackUrl;
+        const rawCallback = params.get("callbackUrl") || "/dashboard";
+        let safeRedirect = "/dashboard";
+        if (rawCallback.startsWith("/") && !rawCallback.startsWith("//")) {
+          safeRedirect = rawCallback;
+        } else {
+          try {
+            const parsed = new URL(rawCallback, window.location.origin);
+            if (parsed.origin === window.location.origin) {
+              safeRedirect = `${parsed.pathname}${parsed.search}${parsed.hash}`;
+            }
+          } catch {
+            safeRedirect = "/dashboard";
+          }
+        }
+        window.location.href = safeRedirect;
       }
     } catch (error) {
       toast.error("Something went wrong");

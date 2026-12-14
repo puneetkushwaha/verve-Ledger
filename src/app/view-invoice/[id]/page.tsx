@@ -1,5 +1,14 @@
+import type { Metadata } from "next";
 import prisma from "@/lib/db";
 import { notFound } from "next/navigation";
+
+export const metadata: Metadata = {
+  title: "Customer Invoice — VNT Billzer",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
 export default async function PublicInvoicePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

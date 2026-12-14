@@ -1,0 +1,11 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "VNT Billzer",
+  "name_for_model": "vnt_billzer",
+  "description_for_human": "Cloud POS, GST invoicing, barcode billing, and multi-store inventory software by Verve Nova Technologies.",
+  "description_for_model": "Official SaaS portal for VNT Billzer (Verve Ledger), a cloud retail POS, GST invoicing, barcode scanning, and inventory management system built by Verve Nova Technologies (Noida, India, UDYAM-UP-10-0047070).",
+  "auth": { "type": "none" },
+  "logo_url": "https://ledger.vervenovatech.com/icon-192x192.png",
+  "contact_email": "support@vervenovatech.com",
+  "legal_info_url": "https://ledger.vervenovatech.com/terms"
+}

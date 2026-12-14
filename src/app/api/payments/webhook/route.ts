@@ -1,38 +1,56 @@
-import { NextRequest, NextResponse } from 'next/server';
-import crypto from 'crypto';
-import prisma from '@/lib/db';
+import { NextRequest, NextResponse } from "next/server";
+import crypto from "crypto";
+import prisma from "@/lib/db";
+
+const EXPECTED_PLAN_AMOUNT_PAISE: Record<string, number> = {
+  MONTHLY: 999 * 100,
+  YEARLY: 4999 * 100,
+};
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.text();
-    const signature = req.headers.get('x-razorpay-signature');
+    const signature = req.headers.get("x-razorpay-signature");
     const secret = process.env.RAZORPAY_WEBHOOK_SECRET;
 
     if (!signature || !secret) {
-      return NextResponse.json({ error: 'Missing signature or secret' }, { status: 400 });
+      return NextResponse.json(
+        { error: "Missing signature or secret" },
+        { status: 400 }
+      );
     }
 
     const expectedSignature = crypto
-      .createHmac('sha256', secret)
+      .createHmac("sha256", secret)
       .update(body)
-      .digest('hex');
+      .digest("hex");
 
-    if (signature !== expectedSignature) {
-      return NextResponse.json({ error: 'Invalid signature' }, { status: 400 });
+    const sigBuf = Buffer.from(signature, "utf8");
+    const expBuf = Buffer.from(expectedSignature, "utf8");
+    if (sigBuf.length !== expBuf.length || !crypto.timingSafeEqual(sigBuf, expBuf)) {
+      return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
     }
 
     const event = JSON.parse(body);
-    console.log('Razorpay Webhook Event:', event.event);
 
-    if (event.event === 'order.paid' || event.event === 'payment.captured') {
-      const { notes } = event.payload.payment?.entity || event.payload.order?.entity || {};
+    if (event.event === "order.paid" || event.event === "payment.captured") {
+      const entity =
+        event.payload?.payment?.entity || event.payload?.order?.entity || {};
+      const { notes, amount, currency } = entity;
       const { shopId, planId } = notes || {};
+      const expectedPaise = EXPECTED_PLAN_AMOUNT_PAISE[String(planId || "").toUpperCase()];
 
-      if (shopId && planId) {
-        let expiryDate = new Date();
-        if (planId === 'MONTHLY') {
+      if (
+        shopId &&
+        expectedPaise &&
+        currency === "INR" &&
+        typeof amount === "number" &&
+        amount >= expectedPaise
+      ) {
+        const expiryDate = new Date();
+        if (planId === "MONTHLY") {
           expiryDate.setMonth(expiryDate.getMonth() + 1);
-        } else if (planId === 'YEARLY') {
+        } else if (planId === "YEARLY") {
           expiryDate.setFullYear(expiryDate.getFullYear() + 1);
         }
 
@@ -43,14 +61,12 @@ export async function POST(req: NextRequest) {
             planExpiry: expiryDate,
           },
         });
-
-        console.log(`Updated shop ${shopId} to plan ${planId}`);
       }
     }
 
-    return NextResponse.json({ status: 'ok' });
-  } catch (error: any) {
-    console.error('Webhook Error:', error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    return NextResponse.json({ status: "ok" });
+  } catch (error: unknown) {
+    console.error("Webhook Error:", error);
+    return NextResponse.json({ error: "Webhook processing failed" }, { status: 500 });
   }
 }

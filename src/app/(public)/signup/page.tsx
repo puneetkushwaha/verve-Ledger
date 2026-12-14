@@ -106,7 +106,7 @@ export default function SignupPage() {
                   <Store className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-600 group-focus-within:text-[#00CF64] transition-colors" />
                   <Input 
                     required
-                    placeholder="Verve Nova Lucknow" 
+                    placeholder="e.g. Verve Nova Retail Hub" 
                     className="h-14 pl-12 bg-white/5 border-white/10 rounded-2xl text-white placeholder:text-slate-700 focus:border-[#00CF64]/50"
                     value={formData.shopName}
                     onChange={(e) => setFormData({...formData, shopName: e.target.value})}

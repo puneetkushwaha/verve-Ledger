@@ -34,7 +34,7 @@ model Shop {
 
 model PlanRequest {
   id          String   @id @default(auto()) @map("_id") @db.ObjectId
-  shopId      String   @db.ObjectId
+  shopId      String?  @db.ObjectId
   shopName    String
   email       String
   phone       String

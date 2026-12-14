@@ -22,10 +22,10 @@ export function PublicNavbar() {
           
           {/* Desktop Nav */}
           <nav className="hidden lg:flex items-center gap-8 text-[12px] font-bold uppercase tracking-[0.2em] text-white/50">
-            <Link className="hover:text-white transition-colors" href="#features">Products</Link>
-            <Link className="hover:text-white transition-colors" href="#analytics">Solutions</Link>
+            <Link className="hover:text-white transition-colors" href="/#features">Products</Link>
+            <Link className="hover:text-white transition-colors" href="/#analytics">Solutions</Link>
             <Link className="hover:text-white transition-colors" href="/custom-plan">Enterprise</Link>
-            <Link className="hover:text-white transition-colors" href="#pricing">Pricing</Link>
+            <Link className="hover:text-white transition-colors" href="/#pricing">Pricing</Link>
           </nav>
 
           {/* Auth Buttons */}
@@ -52,16 +52,16 @@ export function PublicNavbar() {
       {isMenuOpen && (
         <div className="lg:hidden absolute top-16 left-0 right-0 bg-[#050505] border-b border-white/5 shadow-2xl animate-slide-up p-6 space-y-6">
           <nav className="flex flex-col gap-6 text-sm font-bold uppercase tracking-widest text-slate-400">
-            <Link className="hover:text-[#00CF64] flex justify-between items-center" href="#features" onClick={() => setIsMenuOpen(false)}>
+            <Link className="hover:text-[#00CF64] flex justify-between items-center" href="/#features" onClick={() => setIsMenuOpen(false)}>
               Products <ArrowRight className="w-4 h-4 opacity-30" />
             </Link>
-            <Link className="hover:text-[#00CF64] flex justify-between items-center" href="#analytics" onClick={() => setIsMenuOpen(false)}>
+            <Link className="hover:text-[#00CF64] flex justify-between items-center" href="/#analytics" onClick={() => setIsMenuOpen(false)}>
               Solutions <ArrowRight className="w-4 h-4 opacity-30" />
             </Link>
             <Link className="hover:text-[#00CF64] flex justify-between items-center" href="/custom-plan" onClick={() => setIsMenuOpen(false)}>
               Enterprise <ArrowRight className="w-4 h-4 opacity-30" />
             </Link>
-            <Link className="hover:text-[#00CF64] flex justify-between items-center" href="#pricing" onClick={() => setIsMenuOpen(false)}>
+            <Link className="hover:text-[#00CF64] flex justify-between items-center" href="/#pricing" onClick={() => setIsMenuOpen(false)}>
               Pricing <ArrowRight className="w-4 h-4 opacity-30" />
             </Link>
             <div className="pt-6 border-t border-white/5 flex flex-col gap-4">

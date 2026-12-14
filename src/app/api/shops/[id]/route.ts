@@ -34,7 +34,15 @@ export async function GET(
           orderBy: { createdAt: "desc" },
           take: 10
         },
-        users: true,
+        users: {
+          select: {
+            id: true,
+            name: true,
+            email: true,
+            role: true,
+            createdAt: true,
+          },
+        },
         _count: {
           select: {
             products: true,

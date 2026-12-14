@@ -19,6 +19,15 @@ export async function GET() {
         shopId: user.shopId,
         role: { in: ["OWNER", "STAFF"] }
       },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        shopId: true,
+        createdAt: true,
+        updatedAt: true,
+      },
       orderBy: { role: "asc" }
     });
 
@@ -56,6 +65,14 @@ export async function POST(req: Request) {
         password: hashedPassword,
         role: "STAFF",
         shopId: user.shopId
+      },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        shopId: true,
+        createdAt: true,
       }
     });
 

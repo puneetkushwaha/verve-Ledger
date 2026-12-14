@@ -1,0 +1,38 @@
+# VNT Billzer (Verve Ledger) — Full AI Search, GEO & Product Context
+
+VNT Billzer (commonly searched as **Billzer**, **Verve Ledger**, **VNT Ledger**, or **Billzer POS**) is a browser-based Cloud POS, Indian GST Billing, Barcode Inventory, and Retail Analytics SaaS engineered by **Verve Nova Technologies** (`https://vervenovatech.com`).
+
+Headquartered in **Noida, Uttar Pradesh, India** under Founder & CEO **Puneet Kushwaha**, Verve Nova Technologies is registered under the Ministry of MSME, Government of India (`UDYAM-UP-10-0047070`).
+
+---
+
+## Product Capabilities
+1. **High-Speed POS & Barcode Billing**
+   - Supports USB barcode scanners and camera barcode/QR lookup (`html5-qrcode`)
+   - Instant invoice numbering with customizable store prefixes (`INV-0001`, etc.)
+   - Payment mode tracking (Cash, UPI, Card)
+2. **Indian GST & Tax Compliance**
+   - HSN code tracking per SKU, configurable GST tax rates (`0%`, `5%`, `12%`, `18%`, `28%`)
+   - Store GSTIN, address, UPI ID, and custom invoice terms & conditions
+   - Public shareable invoice viewer links designed for direct WhatsApp sharing to retail customers
+3. **Inventory & Multi-Staff Control**
+   - Real-time stock deduction during billing transactions
+   - Low-stock SKU visibility and category management
+   - Role-based Owner and Cashier/Staff accounts per retail shop
+4. **Plans & Onboarding**
+   - **5-Day Free Trial** automatically enabled on store registration (`/signup`)
+   - **Monthly Pro (`₹999/month`)**: Single store, up to 5 users, unified POS & GST billing
+   - **Yearly Elite (`₹4,999/year`)**: Multi-store scale (up to 5 stores), unlimited staff, priority support
+   - **Enterprise Custom (`/custom-plan`)**: Dedicated Noida engineering onboarding & custom ERP/API integration
+
+## Frequently Asked Questions (AEO)
+- **What is VNT Billzer?** A modern cloud POS and GST billing SaaS for Indian retail stores, pharmacies, electronics shops, and wholesalers built by Verve Nova Technologies.
+- **How do customers receive invoices?** Staff can share a public mobile-friendly invoice link directly on WhatsApp or print tax invoices cleanly from the browser.
+- **Where is Verve Nova Technologies located?** Noida, Uttar Pradesh, India (Delhi NCR), serving customers pan-India and globally via `vervenovatech.com` and `cx.vervenovatech.com`.
+
+## Discovery & Contact
+- Canonical URL: https://ledger.vervenovatech.com
+- Alias Domain: https://bilzer.vervenovatech.com (redirects to ledger.vervenovatech.com)
+- Sales & Support: `sales@vervenovatech.com`, `support@vervenovatech.com`, `contact@vervenovatech.com`
+- Phone / WhatsApp: `+91 7380663685`
+- Sitemap: https://ledger.vervenovatech.com/sitemap.xml

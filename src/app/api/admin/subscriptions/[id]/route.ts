@@ -29,14 +29,16 @@ export async function POST(
     const expiryDate = new Date();
     expiryDate.setMonth(expiryDate.getMonth() + months);
 
-    // Update the shop
-    await prisma.shop.update({
-      where: { id: request.shopId },
-      data: {
-        plan: planType || "CUSTOM",
-        planExpiry: expiryDate
-      }
-    });
+    // Update the shop only when linked to an existing tenant shop
+    if (request.shopId) {
+      await prisma.shop.update({
+        where: { id: request.shopId },
+        data: {
+          plan: planType || "CUSTOM",
+          planExpiry: expiryDate
+        }
+      });
+    }
 
     // Mark request as APPROVED
     await prisma.planRequest.update({

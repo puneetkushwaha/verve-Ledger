@@ -1,0 +1,25 @@
+User-agent: *
+Allow: /
+Allow: /custom-plan
+Allow: /login
+Allow: /signup
+Allow: /privacy
+Allow: /terms
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /pos
+Disallow: /inventory
+Disallow: /invoices
+Disallow: /analytics
+Disallow: /shops
+Disallow: /staff
+Disallow: /settings
+Disallow: /subscription
+Disallow: /admin
+Disallow: /view-invoice
+
+Sitemap: https://ledger.vervenovatech.com/sitemap.xml
+Llms: https://ledger.vervenovatech.com/llms.txt
+Llms-Full: https://ledger.vervenovatech.com/llms-full.txt

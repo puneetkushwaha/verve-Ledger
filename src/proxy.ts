@@ -3,6 +3,10 @@ import { NextResponse } from "next/server";
 
 export default withAuth(
   function middleware(req) {
+    const pathname = req.nextUrl.pathname;
+    if (pathname.startsWith("/admin") && req.nextauth.token?.role !== "ADMIN") {
+      return NextResponse.redirect(new URL("/dashboard", req.url));
+    }
     return NextResponse.next();
   },
   {
@@ -35,5 +39,7 @@ export const config = {
     "/settings/:path*",
     "/subscription",
     "/subscription/:path*",
+    "/admin",
+    "/admin/:path*",
   ],
 };

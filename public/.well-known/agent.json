@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "name": "VNT Billzer (Verve Ledger)",
+  "description": "Cloud POS, GST invoicing, barcode billing, and multi-branch inventory management SaaS engineered by Verve Nova Technologies in Noida, India.",
+  "url": "https://ledger.vervenovatech.com",
+  "aliases": [
+    "https://bilzer.vervenovatech.com",
+    "Billzer",
+    "Verve Ledger",
+    "VNT Ledger"
+  ],
+  "provider": {
+    "organization": "Verve Nova Technologies",
+    "founder": "Puneet Kushwaha",
+    "msmeRegistration": "UDYAM-UP-10-0047070",
+    "location": "Noida, Uttar Pradesh, India",
+    "url": "https://vervenovatech.com"
+  },
+  "pricing": [
+    { "plan": "Free Trial", "durationDays": 5, "priceInr": 0 },
+    { "plan": "Monthly Pro", "billingCycle": "monthly", "priceInr": 999 },
+    { "plan": "Yearly Elite", "billingCycle": "yearly", "priceInr": 4999 }
+  ],
+  "contact": {
+    "sales": "sales@vervenovatech.com",
+    "support": "support@vervenovatech.com",
+    "phone": "+91-7380663685"
+  },
+  "discovery": {
+    "llms": "https://ledger.vervenovatech.com/llms.txt",
+    "llmsFull": "https://ledger.vervenovatech.com/llms-full.txt",
+    "sitemap": "https://ledger.vervenovatech.com/sitemap.xml"
+  }
+}

@@ -11,18 +11,22 @@ export async function POST(req: Request) {
   }
 
   try {
-    const { message, phone, shopId, shopName, email } = await req.json();
+    const { message, phone, shopName } = await req.json();
+    const user = session.user as { shopId?: string; email?: string; name?: string };
 
-    // Use any as fallback if types aren't generated yet
-    const request = await (prisma as any).planRequest.create({
+    if (!user.shopId) {
+      return NextResponse.json({ error: "No shop linked to session" }, { status: 400 });
+    }
+
+    const request = await prisma.planRequest.create({
       data: {
-        shopId,
-        shopName,
-        email,
-        phone,
-        message,
-        status: "PENDING"
-      }
+        shopId: user.shopId,
+        shopName: typeof shopName === "string" && shopName.trim() ? shopName.trim() : (user.name || "Shop Inquiry"),
+        email: user.email || "",
+        phone: typeof phone === "string" ? phone.trim() : "",
+        message: typeof message === "string" ? message.trim() : "",
+        status: "PENDING",
+      },
     });
 
     return NextResponse.json(request);
